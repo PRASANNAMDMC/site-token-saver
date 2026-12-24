@@ -30,7 +30,7 @@ Your site files, parts, health checks and records stay out of git.
 
 - Only the files you list are ever touched. Never list settings, databases or uploads.
 - A place marked `"live": true` needs `--live-ok`.
-- It stops if someone changed a file on the server since the last upload.
+- It stops if someone changed a file on the server since the last upload. `--undo` does too. `--over` goes ahead anyway.
 - It stops if the code has errors, or if a change your copy needs matched nothing.
 - The last 10 uploads are backed up on the server in `~/.ts/backup`. Websites that use their own upload `script` need their own backup.
 

@@ -27,6 +27,7 @@ try {
   fs.appendFileSync(`${web}/x.js`, '// someone else\n'); put(`${src}/x.js`, 'let a = 2;\n');
   r = await ts('up', 'demo', 'test'); check("never replaces someone else's edit", r.code === 1 && get(`${web}/x.js`).includes('someone else'), r);
   put(`${src}/x.js`, 'let a = ;\n'); r = await ts('up', 'demo', 'test', '--over'); check('stops broken code', r.code === 2 && r.out.includes('SyntaxError'), r);
+  r = await ts('up', 'demo', 'test', '--undo', '--dry'); check('undo with --dry only shows', r.code === 0 && r.out.includes('would put back: index.html') && r.out.includes('would remove: a b/c d.txt') && r.out.includes('nothing undone') && get(`${web}/index.html`).includes('new TEST') && get(`${web}/x.js`).includes('someone else') && fs.existsSync(`${web}/a b/c d.txt`) && fs.existsSync(`${tool}/state/demo-test.json`), r);
   r = await ts('up', 'demo', 'test', '--undo'); check('undo puts everything back', r.code === 0 && get(`${web}/index.html`) === '<h1>old</h1>' && get(`${web}/x.js`) === 'let a = 0;\n' && !fs.existsSync(`${web}/a b/c d.txt`) && get(`${web}/other.txt`) === 'keep', r);
   put(`${src}/x.js`, '\nfunction hello() { return 1; }\n'); r = await ts('map', 'demo', 'hello'); check('finds where code is', r.out.includes('x.js:2:'), r);
   r = await ts('health', 'demo'); check('health check', r.code === 0 && r.out.includes('All well'), r);

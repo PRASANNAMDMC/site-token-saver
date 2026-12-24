@@ -16,7 +16,7 @@ export async function up(site, name, o) {
     if (r.code) { console.log(`UPLOAD FAILED (exit ${r.code})\n${(r.out + r.err).trim().split('\n').slice(-12).join('\n')}`); return false; }
     return finish(t, 'uploaded with its own script');
   }
-  if (o.undo) return undo(site, name, t);
+  if (o.undo) return undo(site, name, t, o.dry);
 
   // 1. Collect the files, applying the changes this copy needs.
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'ts-up-')), files = new Map(), hits = t.replace?.map(() => 0) ?? [];
@@ -78,7 +78,15 @@ LIST
 async function finish(t, what) {
   const p = await pages(t.address, t.pages); console.log(p.bad.length ? `${what}, BUT THE WEBSITE HAS FAULTS:\n  ${p.bad.slice(0, 8).join('\n  ')}` : `OK: ${what}. ${p.pages} pages and ${p.files} files open correctly at ${t.address}`); return !p.bad.length;
 }
-async function undo(site, name, t) {
+async function undo(site, name, t, dry) {
+  if (dry) {   // only reads the backup: nothing on the server or here may change
+    const r = await ssh(t.ssh, `set -e
+B="$HOME/.ts/backup/${site.name}-${name}"; L=$(ls -1t "$B"/*.tgz 2>/dev/null | head -1); [ -n "$L" ] || { echo none; exit 0; }
+tar tzf "$L" | sed 's/^/would put back: /'; sed -n 's/^./would remove: &/p' "\${L%.tgz}.added"
+`);
+    if (r.code) throw new Stop(`Could not read the backup: ${r.err.trim()}`); if (r.out.trim() === 'none') throw new Stop('There is no backup to go back to.');
+    console.log(`${r.out.trim()}\nTrial only: nothing undone.`); return true;
+  }
   const r = await ssh(t.ssh, `set -e
 B="$HOME/.ts/backup/${site.name}-${name}"; L=$(ls -1t "$B"/*.tgz 2>/dev/null | head -1); [ -n "$L" ] || { echo none; exit 0; }
 cd "$HOME"/${q(t.to)}; tar xzf "$L"; while IFS= read -r f; do [ -n "$f" ] && rm -f -- "$f"; done < "\${L%.tgz}.added"; echo "$(tar tzf "$L" | wc -l) files put back, $(wc -l < "\${L%.tgz}.added") new files removed"; mv "$L" "$L.used"; mv "\${L%.tgz}.added" "\${L%.tgz}.added.used"

@@ -1,7 +1,7 @@
 # Token Saver
 One command instead of many steps, with short answers. For all the owner's websites: anything about one website goes in `sites/<name>.json` or `health/<name>.php`, never in the main code. Run from this folder.
 
-- `node ts.js up <website> <where>`: compares, checks code, backs up on the server, uploads only what changed, opens the pages. `--dry` shows what would go. `--undo` puts the last backup back. It stops if someone edited the server: look at that file first, `--over` replaces it.
+- `node ts.js up <website> <where>`: compares, checks code, backs up on the server, uploads only what changed, opens the pages. `--dry` shows what would go. `--undo` puts the last backup back, and `--undo --dry` shows what that would change. Both stop if someone edited the server: look at that file first, `--over` replaces it.
 - `node ts.js test <website> [names]`: saved tests together; prints only failures.
 - `node ts.js map <website> [word or folder]`: where a function, id, class, table or action is. Use it before reading files.
 - `node ts.js health <website>`: pages, certificate, error log, database counts. Reads only.

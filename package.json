@@ -1,0 +1,14 @@
+{
+  "name": "token-saver",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One command instead of many steps, with short answers, for AI coding assistants looking after websites",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.20"
+  },
+  "scripts": {
+    "test": "node test/selftest.js"
+  }
+}

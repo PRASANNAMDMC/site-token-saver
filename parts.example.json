@@ -1,0 +1,11 @@
+{
+ "login-form": {
+  "what": "Login form with checks (page script)",
+  "from": "/path/to/my-website",
+  "files": [
+   "assets/login.js"
+  ],
+  "needs": "nothing else",
+  "change": "field names, colours"
+ }
+}

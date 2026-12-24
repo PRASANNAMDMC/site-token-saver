@@ -1,0 +1,97 @@
+{
+ "folder": "/path/to/my-website",
+ "php": "php",
+ "uploads": {
+  "test": {
+   "address": "https://test.example.com/",
+   "pages": [
+    "",
+    "about.html"
+   ],
+   "ssh": "my-server",
+   "to": "test.example.com",
+   "from": "/path/to/my-website",
+   "files": [
+    "*.html",
+    "assets/**",
+    "api/*.php"
+   ],
+   "skip": [
+    "api/config.php"
+   ],
+   "replace": [
+    {
+     "in": "*.html",
+     "find": "https://example\\.com/",
+     "with": "https://test.example.com/"
+    }
+   ],
+   "must": [
+    {
+     "in": "index.html",
+     "has": "test.example.com"
+    }
+   ]
+  },
+  "live": {
+   "from": "/path/to/my-website",
+   "script": "bash deploy.sh",
+   "address": "https://example.com/",
+   "pages": [
+    ""
+   ],
+   "live": true,
+   "rule": "Ask the owner first."
+  }
+ },
+ "health": {
+  "address": "https://example.com/",
+  "pages": [
+   ""
+  ],
+  "ssh": "my-server",
+  "log": "logs/error.log",
+  "php": "example.php"
+ },
+ "test": {
+  "address": "http://127.0.0.1:8080/",
+  "pages": [
+   "",
+   "about.html"
+  ],
+  "server": [
+   "php",
+   "-S",
+   "127.0.0.1:8080",
+   "-t",
+   "/path/to/my-website"
+  ],
+  "commands": [
+   {
+    "name": "unit",
+    "in": "/path/to/my-website",
+    "run": "npm test"
+   }
+  ],
+  "journeys": [
+   {
+    "name": "contact",
+    "steps": [
+     {
+      "open": "contact.html"
+     },
+     {
+      "type": "#email",
+      "text": "t{random}@example.com"
+     },
+     {
+      "tap": "#send"
+     },
+     {
+      "see": ".thanks"
+     }
+    ]
+   }
+  ]
+ }
+}

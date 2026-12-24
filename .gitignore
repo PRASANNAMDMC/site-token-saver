@@ -1,0 +1,12 @@
+cache.json
+reminded.json
+state/
+samples/
+parts.json
+sites/*
+!sites/example.json
+health/*
+!health/example.php
+*.local.md
+.claude/
+node_modules/
